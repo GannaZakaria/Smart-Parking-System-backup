@@ -1,0 +1,118 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #edf5ef;
+    color: #073b2a;
+}
+
+.sidebar {
+    position: fixed;
+    width: 230px;
+    height: 100vh;
+    background: #063b2b;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    padding: 15px;
+    margin: 5px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.sidebar a:hover, .sidebar .active {
+    background: #087b38;
+}
+
+.main {
+    margin-left: 230px;
+    min-height: 100vh;
+    background: linear-gradient(135deg,
+        white 55%, #c5e6cc);
+}
+
+header {
+    background: #063b2b;
+    color: white;
+    padding: 18px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000015;
+}
+
+.exit-layout {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.car-image {
+    width: 42%;
+    border-radius: 15px;
+}
+
+.exit-fields {
+    flex: 1;
+    min-width: 0;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, button, .btn {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+input {
+    border: 1px solid #c8d9cc;
+    margin: 8px 0 18px;
+}
+
+button, .btn {
+    display: block;
+    background: #087b38;
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+}
+
+button:hover, .btn:hover {
+    background: #065c2b;
+}
+
+.details {
+    background: #e8f5e9;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-left: 5px solid #087b38;
+}
+
+a {
+    text-decoration: none;
+    color: #073b2a;
+}
+
+.error {
+    color: red;
+}

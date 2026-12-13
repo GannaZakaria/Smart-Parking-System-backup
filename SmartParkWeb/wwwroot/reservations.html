@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Reservations</title>
+
+   <style>
+    :root {
+        --bg: #e9ecf0;
+        --card: #f6f7f9;
+        --ink: #1c2230;
+        --dark: #111a2e;
+        --green: #3fbf3f;
+        --red: #ec3b3b;
+        --blue: #1a3fbf;
+        --yellow: #f6b21b;
+        --sh: 0 6px 18px rgba(30,40,70,.10), inset 0 1px 0 #fff;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f1f3f6, #dfe3e9);
+        color: var(--ink);
+        min-height: 100vh;
+        padding: 18px;
+        display: flex;
+        gap: 16px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 200px;
+        flex-shrink: 0;
+        background: var(--card);
+        border-radius: 22px;
+        box-shadow: var(--sh);
+        padding: 12px;
+        color: var(--ink);
+    }
+
+    .logo {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 15px 0 30px;
+        color: var(--ink);
+    }
+
+    .logo span {
+        color: var(--yellow);
+    }
+
+    .menu {
+        display: grid;
+        gap: 10px;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 16px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+        box-shadow: var(--sh);
+        transition: .2s;
+    }
+
+    .menu a:hover {
+        background: #eceff3;
+    }
+
+    .menu a.active {
+        background: var(--dark);
+        color: #fff;
+    }
+
+    /* Main */
+    .main {
+        flex: 1;
+        min-width: 0;
+        display: grid;
+        gap: 16px;
+        align-content: start;
+        padding: 0;
+    }
+
+    .topbar {
+        background: var(--card);
+        border-radius: 22px;
+        box-shadow: var(--sh);
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 0;
+        color: var(--ink);
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 0;
+        color: var(--ink);
+    }
+
+    /* Cards */
+    .form-box,
+    .table-box {
+        background: var(--card);
+        border-radius: 22px;
+        box-shadow: var(--sh);
+        padding: 20px;
+        margin-bottom: 0;
+    }
+
+    .form-box h2,
+    .table-box h2 {
+        font-size: 20px;
+        margin-bottom: 16px;
+        color: var(--ink);
+    }
+
+    /* Form */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    input {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #e1e5eb;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 15px;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: var(--blue);
+    }
+
+    button {
+        background: linear-gradient(#3b7bff, #2058e6);
+        color: white;
+        border: none;
+        padding: 13px 25px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    button:hover {
+        filter: brightness(.95);
+    }
+
+    /* Table */
+    .table-box {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+        min-width: 600px;
+    }
+
+    th,
+    td {
+        padding: 14px;
+        text-align: left;
+        border: none;
+    }
+
+    th {
+        background: #eceff3;
+        color: var(--ink);
+    }
+
+    td {
+        background: #fff;
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    td:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    td:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    /* Cancel button */
+    tbody button {
+        background: var(--red);
+        color: white;
+        padding: 8px 12px;
+        border-radius: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+        body {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+        }
+
+        .menu {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .main {
+            padding: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">🚘 Smart<span>Park</span></div>
+
+        <nav class="menu">
+            <a href="index.html">Dashboard</a>
+            <a href="reservations.html" class="active">Reservations</a>
+            <a href="reports.html">Reports</a>
+            <a href="#">Parking Spots</a>
+            <a href="#">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <span>SmartPark Management System</span>
+            <span>👤 Admin</span>
+        </div>
+
+        <h1>📅 Reservations Management</h1>
+
+        <section class="form-box">
+            <h2>New Reservation</h2>
+            <br>
+
+            <form id="reservationForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Customer Name</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+
+                    <div>
+                        <label>Plate Number</label>
+                        <input type="text" id="plateNumber" required>
+                    </div>
+
+                    <div>
+                        <label>Parking Slot</label>
+                        <input type="text" id="slotId" placeholder="Example: A1" required>
+                    </div>
+
+                    <div>
+                        <label>Start Time</label>
+                        <input type="datetime-local" id="startTime" required>
+                    </div>
+
+                    <div>
+                        <label>End Time</label>
+                        <input type="datetime-local" id="endTime" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">Create Reservation</button>
+
+            </form>
+        </section>
+
+        <section class="table-box">
+            <h2>Reservations History</h2>
+            <br>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Plate</th>
+                        <th>Slot</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="7">No reservations yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+<<script>
+    const form = document.getElementById("reservationForm");
+    const table = document.querySelector("tbody");
+
+    async function loadReservations() {
+        try {
+            const response = await fetch("/api/reservations");
+
+            if (!response.ok) {
+                throw new Error("Could not load reservations");
+            }
+
+            const reservations = await response.json();
+            table.innerHTML = "";
+
+            reservations.forEach(addReservationRow);
+        } catch (error) {
+            alert("Could not connect to the server.");
+        }
+    }
+
+    function addReservationRow(r) {
+        const row = table.insertRow();
+
+        const values = [
+            r.reservationId,
+            r.customerName,
+            r.plateNumber,
+            r.slotId,
+            r.startTime?.replace("T", " ").substring(0, 16),
+            r.endTime?.replace("T", " ").substring(0, 16),
+            r.status
+        ];
+
+        values.forEach(value => {
+            const cell = row.insertCell();
+            cell.textContent = value ?? "";
+        });
+
+        const cancelCell = row.insertCell();
+        const cancelButton = document.createElement("button");
+
+        cancelButton.textContent = "Cancel";
+        cancelButton.addEventListener("click", () =>
+            cancelReservation(r.reservationId)
+        );
+
+        cancelCell.appendChild(cancelButton);
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const reservation = {
+            customerName: document.getElementById("customerName").value.trim(),
+            plateNumber: document.getElementById("plateNumber").value.trim(),
+            slotId: document.getElementById("slotId").value.trim(),
+            startTime: document.getElementById("startTime").value + ":00",
+            endTime: document.getElementById("endTime").value + ":00"
+        };
+
+        if (!reservation.customerName || !reservation.plateNumber ||
+            !reservation.slotId || !reservation.startTime ||
+            !reservation.endTime) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        if (new Date(reservation.startTime) <= new Date()) {
+            alert("Start time must be in the future.");
+            return;
+        }
+
+        if (new Date(reservation.endTime) <= new Date(reservation.startTime)) {
+            alert("End time must be after start time.");
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/reservations", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(reservation)
+            });
+
+            if (!response.ok) {
+                const message = await response.text();
+                alert("Reservation failed: " + message);
+                return;
+            }
+
+            form.reset();
+            alert("Reservation added successfully!");
+            await loadReservations();
+
+        } catch (error) {
+            alert("Could not connect to the server.");
+        }
+    });
+
+    async function cancelReservation(id) {
+        if (!confirm("Are you sure you want to cancel this reservation?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/reservations/" + id, {
+                method: "DELETE"
+            });
+
+            if (!response.ok) {
+                alert("Could not cancel reservation.");
+                return;
+            }
+
+            await loadReservations();
+
+        } catch (error) {
+            alert("Could not connect to the server.");
+        }
+    }
+
+    loadReservations();
+</script>

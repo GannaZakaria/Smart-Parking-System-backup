@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Reports</title>
+
+   <style>
+    :root {
+        --bg: #e9ecf0;
+        --card: #f6f7f9;
+        --ink: #1c2230;
+        --dark: #111a2e;
+        --green: #3fbf3f;
+        --red: #ec3b3b;
+        --blue: #1a3fbf;
+        --yellow: #f6b21b;
+        --sh: 0 6px 18px rgba(30,40,70,.10), inset 0 1px 0 #fff;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f1f3f6, #dfe3e9);
+        color: var(--ink);
+        display: flex;
+        min-height: 100vh;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 200px;
+        flex-shrink: 0;
+        background: var(--card);
+        color: var(--ink);
+        padding: 12px;
+        border-radius: 22px;
+        box-shadow: var(--sh);
+        min-height: calc(100vh - 36px);
+    }
+
+    .logo {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 15px 0 30px;
+    }
+
+    .logo span {
+        color: var(--yellow);
+    }
+
+    .menu {
+        display: grid;
+        gap: 10px;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 16px;
+        border-radius: 14px;
+        box-shadow: var(--sh);
+        font-size: 16px;
+        transition: .2s;
+    }
+
+    .menu a:hover {
+        background: #eceff3;
+    }
+
+    .menu a.active {
+        background: var(--dark);
+        color: #fff;
+    }
+
+    /* Main */
+    .main {
+        flex: 1;
+        padding: 0;
+        min-width: 0;
+        display: grid;
+        gap: 16px;
+        align-content: start;
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        background: var(--card);
+        border-radius: 22px;
+        box-shadow: var(--sh);
+        padding: 18px;
+        margin-bottom: 0;
+    }
+
+    .topbar span {
+        color: #65718f;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 0;
+        color: var(--ink);
+    }
+
+    /* Statistics Cards */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 0;
+    }
+
+    .card {
+        background: var(--card);
+        padding: 22px;
+        border-radius: 22px;
+        box-shadow: var(--sh);
+    }
+
+    .card h3 {
+        font-size: 15px;
+        color: #65718f;
+        margin-bottom: 15px;
+    }
+
+    .card p {
+        font-size: 32px;
+        font-weight: bold;
+        color: var(--ink);
+    }
+
+    .blue {
+        color: var(--blue) !important;
+    }
+
+    .green {
+        color: var(--green) !important;
+    }
+
+    .purple {
+        color: #8955dc !important;
+    }
+
+    /* Reports Table */
+    .table-box {
+        background: var(--card);
+        padding: 20px;
+        border-radius: 22px;
+        box-shadow: var(--sh);
+        overflow-x: auto;
+    }
+
+    .table-box h2 {
+        margin-bottom: 18px;
+        color: var(--ink);
+        font-size: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+        min-width: 600px;
+    }
+
+    th {
+        background: #eceff3;
+        color: var(--ink);
+        padding: 14px;
+        text-align: left;
+    }
+
+    td {
+        background: #fff;
+        padding: 14px;
+        border-bottom: 1px solid #edf0f3;
+    }
+
+    td:first-child {
+        border-radius: 10px 0 0 10px;
+    }
+
+    td:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    .status {
+        background: #d9f8e5;
+        color: #16834a;
+        padding: 7px 12px;
+        border-radius: 20px;
+        display: inline-block;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+        body {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            min-height: auto;
+        }
+
+        .menu {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .cards {
+            grid-template-columns: 1fr;
+        }
+
+        .main {
+            padding: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">🚘 Smart<span>Park</span></div>
+<nav class="menu">
+    <a href="index.html">Dashboard</a>
+    <a href="reservations.html">Reservations</a>
+    <a href="reports.html" class="active">Reports</a>
+    <a href="#">Parking Spots</a>
+    <a href="#">Settings</a>
+</nav>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <span>SmartPark Management System</span>
+            <span>👤 Admin</span>
+        </div>
+
+        <h1>📊 Reservations Reports</h1>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Total Reservations</h3>
+                <p class="blue" id="total">—</p>
+            </div>
+
+            <div class="card">
+                <h3>Confirmed Reservations</h3>
+                <p class="green" id="confirmed">—</p>
+            </div>
+
+            <div class="card">
+                <h3>Cancelled Reservations</h3>
+                <p class="purple" id="cancelled">—</p>
+            </div>
+
+        </section>
+
+        <section class="table-box">
+            <h2>Reservations History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Plate Number</th>
+                        <th>Parking Slot</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reservationsTable">
+                    <tr>
+                        <td colspan="7">No reservations to display yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+</body>
+<script>
+async function loadReports() {
+    const totalElement = document.getElementById("total");
+    const confirmedElement = document.getElementById("confirmed");
+    const cancelledElement = document.getElementById("cancelled");
+    const table = document.getElementById("reservationsTable");
+
+    try {
+        const response = await fetch("/api/reservations");
+
+        if (!response.ok) {
+            throw new Error("Failed to load reservations");
+        }
+
+        const reservations = await response.json();
+
+        const confirmed = reservations.filter(
+            r => String(r.status).toLowerCase() === "confirmed"
+        );
+
+        const cancelled = reservations.filter(
+            r => String(r.status).toLowerCase() === "cancelled"
+        );
+
+        totalElement.textContent = reservations.length;
+        confirmedElement.textContent = confirmed.length;
+        cancelledElement.textContent = cancelled.length;
+
+        if (reservations.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7">No reservations to display yet.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        table.innerHTML = reservations.map(r => `
+            <tr>
+                <td>${r.reservationId ?? r.id ?? "-"}</td>
+                <td>${r.customerName ?? "-"}</td>
+                <td>${r.plateNumber ?? "-"}</td>
+                <td>${r.slotId ?? "-"}</td>
+                <td>${r.startTime ? new Date(r.startTime).toLocaleString() : "-"}</td>
+                <td>${r.endTime ? new Date(r.endTime).toLocaleString() : "-"}</td>
+                <td>${r.status ?? "-"}</td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        console.error("Reports Error:", error);
+
+        totalElement.textContent = "Error";
+        confirmedElement.textContent = "Error";
+        cancelledElement.textContent = "Error";
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7">Unable to load reservations.</td>
+            </tr>
+        `;
+    }
+}
+
+loadReports();
+</script>
+</html>

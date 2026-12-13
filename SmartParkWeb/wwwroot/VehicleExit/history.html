@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartPark - Exit History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>SmartPark</h2>
+        <a href="index.html">🚘 Vehicle Exit</a>
+        <a href="history.html" class="active">
+            ◷ History
+        </a>
+    </aside>
+
+    <main class="main">
+        <header>Exit History</header>
+
+        <div class="container">
+            <h1>Vehicle Exit History</h1>
+
+            <div id="historyList"></div>
+
+            <br>
+
+            <button onclick="undoExit()">
+                Undo Last Exit
+            </button>
+
+            <p id="message"></p>
+
+            <a href="index.html" class="btn">
+                Back to Vehicle Exit
+            </a>
+        </div>
+    </main>
+
+    <script src="history.js"></script>
+
+</body>
+</html>

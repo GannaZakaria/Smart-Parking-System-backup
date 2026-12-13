@@ -1,0 +1,1023 @@
+
+:root {
+    --bg: #e9ecf0;
+    --card: #f6f7f9;
+    --ink: #1c2230;
+    --dark: #111a2e;
+
+    --green: #3fbf3f;
+    --yellow: #f6b21b;
+
+    --car-color: #d9363f;
+    --car-dark: #8f1d26;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+}
+
+/* ==============================
+   LEFT PARKING SCENE
+============================== */
+
+.parking-scene {
+    position: relative;
+    min-height: 100vh;
+    background: var(--dark);
+    color: white;
+    overflow: hidden;
+    padding: 45px 55px;
+}
+
+/* Background glow */
+
+.parking-scene::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: var(--green);
+    opacity: 0.08;
+    border-radius: 50%;
+    filter: blur(110px);
+    top: 20%;
+    left: 10%;
+}
+
+.parking-scene::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: var(--yellow);
+    opacity: 0.035;
+    border-radius: 50%;
+    filter: blur(110px);
+    bottom: -100px;
+    right: -100px;
+}
+
+/* Logo */
+
+.scene-logo,
+.mobile-logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 3;
+}
+
+.scene-logo span,
+.mobile-logo span {
+    color: var(--yellow);
+}
+
+/* Scene content */
+
+.scene-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 70px;
+    max-width: 700px;
+}
+
+.scene-tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border: 1px solid rgba(63, 191, 63, 0.4);
+    border-radius: 30px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.scene-content h2 {
+    font-size: clamp(34px, 3.4vw, 50px);
+    line-height: 1.14;
+    font-weight: 800;
+    margin-bottom: 18px;
+    max-width: 700px;
+}
+
+.scene-content h2 span {
+    color: var(--green);
+}
+
+.scene-content p {
+    color: #b8c0ce;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 440px;
+}
+
+/* ==============================
+   PARKING LOT
+============================== */
+
+.parking-lot {
+    position: absolute;
+    z-index: 2;
+    bottom: 95px;
+    left: 8%;
+    right: 8%;
+    height: 190px;
+    border-radius: 20px;
+    background: #18243a;
+    border: 1px solid #2b3850;
+    overflow: hidden;
+}
+
+/* Parking spaces */
+
+.parking-space {
+    position: absolute;
+    top: 22px;
+    width: 100px;
+    height: 110px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-bottom: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 15px;
+}
+
+.parking-space span {
+    color: rgba(255, 255, 255, 0.16);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.space-one {
+    left: 5%;
+}
+
+.space-two {
+    left: 28%;
+}
+
+.space-three {
+    left: 51%;
+    border-color: var(--green);
+}
+
+.space-three span {
+    color: var(--green);
+}
+
+.space-four {
+    left: 74%;
+}
+
+/* Road */
+
+.road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 48px;
+    background: #0c1424;
+}
+
+.road-line {
+    position: absolute;
+    top: 23px;
+    width: 200%;
+    height: 3px;
+
+    background: repeating-linear-gradient(
+        to right,
+        #8290a3 0px,
+        #8290a3 35px,
+        transparent 35px,
+        transparent 75px
+    );
+
+    opacity: 0.65;
+    animation: roadMove 1.5s linear infinite;
+}
+
+/* ==============================
+   RED CAR
+============================== */
+
+.car {
+    position: absolute;
+    z-index: 5;
+    bottom: 17px;
+    left: -120px;
+    width: 95px;
+    height: 45px;
+    animation: carEnter 7s ease-in-out infinite;
+}
+
+.car-body {
+    position: absolute;
+    bottom: 8px;
+    width: 90px;
+    height: 30px;
+    background: var(--car-color);
+    border: 1px solid #f0787f;
+    border-radius: 18px 22px 8px 8px;
+    box-shadow: 0 0 15px rgba(217, 54, 63, 0.22);
+}
+
+.car-window {
+    position: absolute;
+    top: -12px;
+    left: 22px;
+    width: 45px;
+    height: 18px;
+    background: #34445a;
+    border: 3px solid var(--car-color);
+    border-radius: 12px 12px 3px 3px;
+}
+
+.car-light {
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 6px;
+    height: 8px;
+    background: #fff1d6;
+    border-radius: 3px;
+}
+
+.wheel {
+    position: absolute;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    background: #080d16;
+    border: 3px solid var(--car-dark);
+    border-radius: 50%;
+}
+
+.wheel-left {
+    left: 15px;
+}
+
+.wheel-right {
+    right: 15px;
+}
+
+.car-shadow {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 85px;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    filter: blur(5px);
+}
+
+/* Scene footer */
+
+.scene-footer {
+    position: absolute;
+    bottom: 35px;
+    left: 55px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #b8c0ce;
+    font-weight: 700;
+}
+
+/* ==============================
+   RIGHT LOGIN SECTION
+============================== */
+
+.login-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f6f7f9, #e9ecf0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    animation: cardAppear 0.8s ease;
+}
+
+.mobile-logo {
+    display: none;
+    color: var(--dark);
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* Smart Parking Project Identity */
+
+.project-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.project-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    background: var(--dark);
+    color: var(--green);
+    border: 2px solid rgba(63, 191, 63, 0.3);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    box-shadow: 0 5px 15px rgba(17, 26, 46, 0.12);
+}
+
+.project-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #7b8494;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* Welcome Heading */
+
+h1 {
+    font-size: 32px;
+    color: var(--dark);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #7b8494;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--ink);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d9dee7;
+    border-radius: 13px;
+    background: white;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(63, 191, 63, 0.12);
+}
+
+/* Login Button */
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 13px;
+    background: var(--dark);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.login-btn span {
+    font-size: 22px;
+}
+
+.login-btn:hover {
+    background: #26364e;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(17, 26, 46, 0.15);
+}
+
+/* Sign up */
+
+.signup-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #7b8494;
+}
+
+.signup-text a {
+    color: var(--dark);
+    font-weight: 800;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.signup-text a:hover {
+    color: var(--green);
+}
+
+/* Footer */
+
+.login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #dfe3e9;
+    font-size: 12px;
+    color: #8992a2;
+}
+
+.green-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 7px rgba(63, 191, 63, 0.3);
+    flex-shrink: 0;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes carEnter {
+    0% {
+        left: -120px;
+        transform: translateY(0);
+    }
+
+    45% {
+        left: 45%;
+        transform: translateY(0);
+    }
+
+    65% {
+        left: 51%;
+        transform: translateY(-20px);
+    }
+
+    80% {
+        left: 51%;
+        transform: translateY(-20px);
+    }
+
+    100% {
+        left: 110%;
+        transform: translateY(0);
+    }
+}
+
+@keyframes roadMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-75px);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+
+    .page {
+        grid-template-columns: 1fr;
+    }
+
+    .parking-scene {
+        display: none;
+    }
+
+    .login-section {
+        padding: 25px;
+    }
+
+    .mobile-logo {
+        display: block;
+    }
+
+    .project-brand {
+        justify-content: center;
+    }
+
+    h1,
+    .subtitle {
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .login-section {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+}
+
+/* Short screens */
+
+@media (min-width: 901px) and (max-height: 800px) {
+
+    .scene-content {
+        margin-top: 45px;
+    }
+
+    .scene-content h2 {
+        font-size: 38px;
+    }
+
+    .parking-lot {
+        height: 165px;
+        bottom: 85px;
+    }
+
+    .parking-space {
+        height: 95px;
+    }
+
+}
+
+/* ==============================
+   SIGN UP PAGE
+============================== */
+
+.signup-section {
+    overflow-y: auto;
+    align-items: center;
+}
+
+.signup-card {
+    max-width: 440px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.signup-card .project-brand {
+    margin-bottom: 20px;
+}
+
+.signup-card h1 {
+    font-size: 30px;
+}
+
+.signup-card .subtitle {
+    margin-bottom: 25px;
+}
+
+.signup-card .form-group {
+    margin-bottom: 16px;
+}
+
+.signup-card input {
+    padding: 13px 15px;
+}
+
+.signup-card .login-btn {
+    margin-top: 5px;
+}
+
+@media (max-width: 900px) {
+
+    .signup-section {
+        align-items: center;
+        padding: 30px 20px;
+    }
+
+    .signup-card {
+        max-width: 440px;
+    }
+
+}
+
+@media (max-height: 850px) and (min-width: 901px) {
+
+    .signup-section {
+        align-items: flex-start;
+    }
+
+    .signup-card {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+}
+
+/* =================================
+   USER MANAGEMENT PAGE
+================================= */
+
+.users-page {
+    min-height: 100vh;
+    background: #e9ecf0;
+    color: #1c2230;
+}
+
+/* Header */
+
+.users-header {
+    min-height: 85px;
+    background: #111a2e;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 15px rgba(17, 26, 46, 0.12);
+}
+
+.users-logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -1px;
+}
+
+.users-logo span {
+    color: #f6b21b;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #3fbf3f;
+    color: #111a2e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.admin-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: white;
+    font-size: 13px;
+}
+
+.admin-details span {
+    color: #aab4c4;
+    font-size: 11px;
+}
+
+.logout-btn {
+    text-decoration: none;
+    color: white;
+    background: #26364e;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #3fbf3f;
+    color: #111a2e;
+}
+
+/* Main Content */
+
+.users-content {
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 35px;
+}
+
+/* Page Heading */
+
+.users-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.users-tag {
+    color: #3fbf3f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.users-heading h1 {
+    color: #111a2e;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.users-heading p {
+    color: #7b8494;
+    font-size: 14px;
+}
+
+.users-heading-icon {
+    width: 65px;
+    height: 65px;
+    background: #111a2e;
+    color: #3fbf3f;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* Statistics */
+
+.users-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #f6f7f9;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e0e4eb;
+    box-shadow: 0 5px 15px rgba(17, 26, 46, 0.04);
+}
+
+.stat-card span {
+    color: #7b8494;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    color: #111a2e;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+/* Users Table Card */
+
+.users-table-card {
+    background: #f6f7f9;
+    border-radius: 16px;
+    border: 1px solid #e0e4eb;
+    box-shadow: 0 5px 20px rgba(17, 26, 46, 0.05);
+    overflow: hidden;
+}
+
+.table-header {
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.table-header h2 {
+    color: #111a2e;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.table-header p {
+    color: #8992a2;
+    font-size: 12px;
+}
+
+.search-box input {
+    width: 230px;
+    padding: 12px 15px;
+    border: 1px solid #d9dee7;
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+}
+
+.search-box input:focus {
+    border-color: #3fbf3f;
+    box-shadow: 0 0 0 3px rgba(63, 191, 63, 0.10);
+}
+
+/* Table */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+thead {
+    background: #111a2e;
+    color: white;
+}
+
+th {
+    padding: 16px 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+td {
+    padding: 17px 20px;
+    border-bottom: 1px solid #e3e7ed;
+    color: #465064;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #eef2f5;
+}
+
+/* Status */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.active {
+    background: rgba(63, 191, 63, 0.13);
+    color: #238c23;
+}
+
+.status.inactive {
+    background: #e9ecf0;
+    color: #7b8494;
+}
+
+/* Delete Button */
+
+.delete-btn {
+    padding: 7px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #fce8e9;
+    color: #c52d38;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #c52d38;
+    color: white;
+}
+
+.delete-btn:disabled {
+    background: #e9ecf0;
+    color: #7b8494;
+    cursor: not-allowed;
+}
+
+/* Table Footer */
+
+.table-footer {
+    padding: 18px 25px;
+    border-top: 1px solid #e3e7ed;
+    color: #8992a2;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+
+    .users-header {
+        padding: 15px 20px;
+    }
+
+    .users-content {
+        padding: 30px 18px;
+    }
+
+    .users-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box,
+    .search-box input {
+        width: 100%;
+    }
+
+    .users-heading h1 {
+        font-size: 27px;
+    }
+
+    .users-heading-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .users-logo {
+        font-size: 24px;
+    }
+
+    .admin-details {
+        display: none;
+    }
+
+    .logout-btn {
+        margin-left: 5px;
+        padding: 9px 12px;
+    }
+
+}
+
+

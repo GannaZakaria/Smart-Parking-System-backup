@@ -1,0 +1,10 @@
+# Build files
+**/bin/
+**/obj/
+
+# Local configuration and secrets
+**/appsettings.Development.json
+**/Data/users.json
+
+# Visual Studio
+.vs/

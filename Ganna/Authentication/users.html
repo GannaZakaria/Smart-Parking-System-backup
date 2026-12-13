@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartPark | User Management</title>
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <main class="users-page">
+
+        <!-- Header -->
+        <header class="users-header">
+
+            <div class="users-logo">
+                Smart<span>Park</span>
+            </div>
+
+            <div class="admin-info">
+
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-details">
+                    <strong>Administrator</strong>
+                    <span>Admin Account</span>
+                </div>
+
+                <a href="login.html" class="logout-btn">
+                    Logout
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+        <section class="users-content">
+
+            <!-- Page Heading -->
+            <div class="users-heading">
+
+                <div>
+
+                    <span class="users-tag">
+                        SMART PARKING PROJECT
+                    </span>
+
+                    <h1>User Management</h1>
+
+                    <p>
+                        Manage and monitor all registered users.
+                    </p>
+
+                </div>
+
+                <div class="users-heading-icon">
+                    U
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="users-stats">
+
+                <div class="stat-card">
+
+                    <span>Total Users</span>
+
+                    <h2 id="totalUsers">0</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Active Users</span>
+
+                    <h2 id="activeUsers">0</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span>Administrators</span>
+
+                    <h2 id="adminCount">1</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Users Table -->
+            <div class="users-table-card">
+
+                <!-- Table Header -->
+                <div class="table-header">
+
+                    <div>
+
+                        <h2>Registered Users</h2>
+
+                        <p>
+                            View and manage user accounts
+                        </p>
+
+                    </div>
+
+
+                    <!-- Search -->
+                    <div class="search-box">
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search users..."
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Table -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Full Name</th>
+
+                                <th>Username</th>
+
+                                <th>Email</th>
+
+                                <th>Role</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="usersTableBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Table Footer -->
+                <div class="table-footer">
+
+                    Showing registered users
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="users.js"></script>
+
+</body>
+
+</html>

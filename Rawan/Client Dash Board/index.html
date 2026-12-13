@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartPark Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="car" viewBox="0 0 40 78">
+    <rect x="3" y="2" width="34" height="74" rx="15" fill="currentColor" stroke="#b9bec8" stroke-width="1.5"/>
+    <path d="M9 22 Q20 14 31 22 L29 36 H11Z" fill="#1d2230"/>
+    <rect x="10" y="40" width="20" height="16" rx="3" fill="#1d2230"/>
+    <path d="M9 62 H31 L29 68 H11Z" fill="#1d2230"/>
+    <rect x="6" y="70" width="8" height="4" rx="2" fill="#e32b2b"/>
+    <rect x="26" y="70" width="8" height="4" rx="2" fill="#e32b2b"/>
+  </symbol>
+</svg>
+
+<div class="app">
+
+  <header class="card top">
+    <div class="logo">🚕 Smart<span>Park</span></div>
+    <nav class="nav" id="topnav"></nav>
+    <div class="chips">
+      <div class="chip"><svg style="color:var(--green)"><use href="#car"/></svg><div>Available<b id="cA">0</b></div></div>
+      <div class="chip"><svg style="color:var(--red)"><use href="#car"/></svg><div>Occupied<b id="cO">0</b></div></div>
+      <div class="chip"><svg style="color:var(--blue)"><use href="#car"/></svg><div>Reserved<b id="cR">0</b></div></div>
+    </div>
+    <button class="profile" data-nav="Profile"><span class="avatar">👤</span>My Profile ⌄</button>
+    <button class="adminbtn" id="adminBtn"><span style="font-size:26px">⚙</span>Admin</button>
+  </header>
+
+  <div class="main">
+    <aside class="card side" id="sidenav"></aside>
+
+    <section class="card lot">
+      <h2><i>P</i>Downtown Plaza Parking</h2>
+      <div class="zones" id="zones"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <div class="right">
+      <section class="card panel">
+        <h3>📊 Parking Overview</h3>
+        <div class="bars" id="bars"></div>
+        <div class="stats">
+          <div class="stat">🅿 Total Slots<b id="sT">0</b></div>
+          <div class="stat">📈 Garage Full<b id="sP">0%</b></div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <h3>🚗 Select Slot</h3>
+        <div class="pick">
+          <div class="pickinfo">
+            <svg style="color:#fff;filter:drop-shadow(0 0 1px #999)"><use href="#car"/></svg>
+            <div>Parking No.<select id="pickSel"></select></div>
+          </div>
+          <button class="book client-only" id="bookBtn" disabled>📅 Book Now</button>
+          <div class="adm admin-only">
+            <button style="background:var(--green)" data-set="available">Set Available</button>
+            <button style="background:var(--red)" data-set="occupied">Set Occupied</button>
+            <button style="background:var(--blue)" data-set="reserved">Set Reserved</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="card mini"><span class="ico" style="color:var(--green)">🍃</span>Environmental Info<span style="margin-left:auto">•••</span></div>
+    <div class="card mini"><span class="ico">🚗</span><div id="parkedTxt">Current parked<br>0 cars</div></div>
+    <div class="card mini"><span class="ico" style="color:var(--yellow)">★</span>Nearby Parking Options<span style="margin-left:auto">•••</span></div>
+    <div class="card mini legend">
+      <span><span class="d g"></span>Available</span>
+      <span><span class="d r"></span>Occupied</span>
+      <span><span class="d b"></span>Reserved</span>
+    </div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

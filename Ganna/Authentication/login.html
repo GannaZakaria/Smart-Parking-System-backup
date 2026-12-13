@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Login</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <main class="page">
+
+        <!-- LEFT PARKING SCENE -->
+        <section class="parking-scene">
+
+            <div class="scene-logo">
+                Smart<span>Park</span>
+            </div>
+
+            <div class="scene-content">
+
+                <div class="scene-tag">
+                    SMART PARKING SYSTEM
+                </div>
+
+                <h2>
+                    Your Spot.<br>
+                    Your <span>Smart</span> Choice.
+                </h2>
+
+                <p>
+                    A smarter way to park.
+                    Find your spot and enjoy a seamless parking experience.
+                </p>
+
+            </div>
+
+            <!-- Parking Lot -->
+            <div class="parking-lot">
+
+                <div class="parking-space space-one">
+                    <span>P</span>
+                </div>
+
+                <div class="parking-space space-two">
+                    <span>P</span>
+                </div>
+
+                <div class="parking-space space-three">
+                    <span>P</span>
+                </div>
+
+                <div class="parking-space space-four">
+                    <span>P</span>
+                </div>
+
+                <!-- Moving Car -->
+                <div class="car">
+
+                    <div class="car-shadow"></div>
+
+                    <div class="car-body">
+                        <div class="car-window"></div>
+                        <div class="car-light"></div>
+                    </div>
+
+                    <div class="wheel wheel-left"></div>
+                    <div class="wheel wheel-right"></div>
+
+                </div>
+
+                <div class="road">
+                    <div class="road-line"></div>
+                </div>
+
+            </div>
+
+            <div class="scene-footer">
+                <span class="green-dot"></span>
+                PARK SMART. PARK EASY.
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+        <section class="login-section">
+
+            <div class="login-card">
+
+                <div class="mobile-logo">
+                    Smart<span>Park</span>
+                </div>
+
+                <!-- Smart Parking Project Identity -->
+                <div class="project-brand">
+
+                    <div class="project-icon">
+                        P
+                    </div>
+
+                    <div class="project-name">
+                        <span class="green-dot"></span>
+                        SMART PARKING
+                    </div>
+
+                </div>
+
+                <h1>Welcome Back!</h1>
+
+                <p class="subtitle">
+                    Login to your SmartPark account
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+
+                        <label for="role">Login As</label>
+
+                        <select id="role" name="role">
+                            <option value="client">Client</option>
+                            <option value="admin">Admin</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        Login
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="signup-text">
+                    Don't have an account?
+                    <a href="signup.html">Sign Up</a>
+                </div>
+
+                <div class="login-footer">
+                    <span class="green-dot"></span>
+                    Smart Parking System
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

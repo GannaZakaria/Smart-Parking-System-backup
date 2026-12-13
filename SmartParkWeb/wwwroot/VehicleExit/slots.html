@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartPark - Parking Slots</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .zone {
+            margin: 20px 0;
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .slot {
+            padding: 15px 5px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #28a745;
+        }
+
+        .occupied {
+            background: #dc3545;
+        }
+
+        .reserved {
+            background: #2878d0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>SmartPark</h2>
+        <a href="index.html">Vehicle Exit</a>
+        <a href="slots.html" class="active">
+            Parking Slots
+        </a>
+        <a href="history.html">History</a>
+    </aside>
+
+    <main class="main">
+        <header>Parking Slots</header>
+
+        <div class="container">
+            <h1>Parking Status</h1>
+
+            <p>
+                🟢 Available
+                🔴 Occupied
+                🔵 Reserved
+            </p>
+
+            <div id="slotsList"></div>
+
+            <a href="index.html" class="btn">
+                Back to Vehicle Exit
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // تحميل أماكن الركن من السيرفر
+        async function loadSlots() {
+            const list = document.getElementById("slotsList");
+
+            try {
+                const response = await fetch("/api/slots");
+
+                if (!response.ok) throw new Error();
+
+                const slots = await response.json();
+
+                list.innerHTML = "";
+
+                // تقسيم الأماكن إلى أربع مناطق
+                for (const zone of ["A", "B", "C", "D"]) {
+
+                    const section = document.createElement("div");
+                    section.className = "zone";
+
+                    const title = document.createElement("h2");
+                    title.textContent = "Zone " + zone;
+
+                    const grid = document.createElement("div");
+                    grid.className = "slots-grid";
+
+                    slots.filter(slot =>
+                        slot.id.startsWith(zone)
+                    ).forEach(slot => {
+
+                        const item = document.createElement("div");
+
+                        item.className = "slot " +
+                            slot.status.toLowerCase();
+
+                        item.textContent = slot.id;
+
+                        item.title = slot.status;
+
+                        grid.appendChild(item);
+                    });
+
+                    section.appendChild(title);
+                    section.appendChild(grid);
+                    list.appendChild(section);
+                }
+
+            } catch {
+                list.textContent = "Unable to load parking slots";
+            }
+        }
+
+        loadSlots();
+
+        // تحديث حالة الأماكن تلقائياً
+        setInterval(loadSlots, 3000);
+    </script>
+
+</body>
+</html>

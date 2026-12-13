@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Vehicle Entry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page">
+
+        <header class="header">
+            <div class="logo">Smart<span>Park</span></div>
+            <a href="../index.html" class="back-link">← Back to Dashboard</a>
+        </header>
+
+        <main class="main-content">
+
+            <div class="page-heading">
+                <div class="icon">🚘</div>
+                <h1>Vehicle Entry</h1>
+                <p>Register a new vehicle entering the parking lot</p>
+            </div>
+
+            <section class="entry-card">
+
+                <div class="card-header">
+                    <h2>Vehicle Information</h2>
+                    <p>Please fill in the vehicle details below</p>
+                </div>
+
+                <form id="vehicleEntryForm">
+
+                    <div class="form-group">
+                        <label for="plateNumber">Vehicle Plate Number</label>
+                        <input type="text" id="plateNumber"
+                               placeholder="e.g. ABC 1234" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ownerName">Owner Name</label>
+                        <input type="text" id="ownerName"
+                               placeholder="Enter owner name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicleType">Vehicle Type</label>
+                        <select id="vehicleType" required>
+                            <option value="">Select vehicle type</option>
+                            <option value="Car">Car</option>
+                            <option value="Motorcycle">Motorcycle</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Van">Van</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entryTime">Entry Time</label>
+                        <input type="text" id="entryTime" readonly>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            Register Entry
+                        </button>
+
+                        <button type="reset" class="btn-secondary">
+                            Clear Form
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>© 2026 SmartPark Parking Management System</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

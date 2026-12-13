@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartPark Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .profile-modal-backdrop.open {
+      display: flex;
+    }
+    .profile-modal {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      font-family: inherit;
+    }
+    .profile-banner {
+      position: relative;
+      height: 135px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      background-size: cover;
+      background-position: center;
+    }
+    .profile-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .profile-banner-actions {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 5px 8px;
+      border-radius: 10px;
+    }
+    .profile-banner-actions label,
+    .profile-banner-actions button {
+      border: none;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .banner-swatch {
+      width: 16px !important;
+      height: 16px !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      border: 2px solid #fff !important;
+    }
+    .profile-body {
+      padding: 0 22px 22px;
+    }
+    .profile-avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -42px;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+    .profile-avatar-box {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+    .profile-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .profile-avatar-box.has-img img {
+      display: block;
+    }
+    .profile-avatar-box.has-img .profile-avatar-fallback {
+      display: none;
+    }
+    .profile-photo-btns {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .profile-btn-sm {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .profile-btn-sm:hover {
+      background: #f1f5f9;
+    }
+    .profile-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .profile-sub {
+      margin: 2px 0 16px;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .profile-field {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .profile-field.full {
+      grid-column: 1 / -1;
+    }
+    .profile-field span {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+    .profile-field strong {
+      font-size: 14px;
+      color: #0f172a;
+      word-break: break-word;
+    }
+    .profile-reserved-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="car" viewBox="0 0 40 78">
+    <rect x="3" y="2" width="34" height="74" rx="15" fill="currentColor" stroke="#b9bec8" stroke-width="1.5"/>
+    <path d="M9 22 Q20 14 31 22 L29 36 H11Z" fill="#1d2230"/>
+    <rect x="10" y="40" width="20" height="16" rx="3" fill="#1d2230"/>
+    <path d="M9 62 H31 L29 68 H11Z" fill="#1d2230"/>
+    <rect x="6" y="70" width="8" height="4" rx="2" fill="#e32b2b"/>
+    <rect x="26" y="70" width="8" height="4" rx="2" fill="#e32b2b"/>
+  </symbol>
+</svg>
+
+<div class="app">
+
+  <header class="card top">
+    <div class="logo">🚕 Smart<span>Park</span></div>
+    <nav class="nav" id="topnav"></nav>
+    <div class="chips">
+      <div class="chip"><svg style="color:var(--green)"><use href="#car"/></svg><div>Available<b id="cA">0</b></div></div>
+      <div class="chip"><svg style="color:var(--red)"><use href="#car"/></svg><div>Occupied<b id="cO">0</b></div></div>
+      <div class="chip"><svg style="color:var(--blue)"><use href="#car"/></svg><div>Reserved<b id="cR">0</b></div></div>
+    </div>
+    <button class="profile" id="myProfileBtn" type="button" data-nav="Profile"><span class="avatar">👤</span>My Profile ⌄</button>
+  </header>
+
+  <div class="main">
+    <aside class="card side" id="sidenav"></aside>
+
+    <section class="card lot">
+      <h2><i>P</i>Downtown Plaza Parking</h2>
+      <div class="zones" id="zones"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <div class="right">
+      <section class="card panel">
+        <h3>📊 Parking Overview</h3>
+        <div class="bars" id="bars"></div>
+        <div class="stats">
+          <div class="stat">🅿 Total Slots<b id="sT">0</b></div>
+          <div class="stat">📈 Garage Full<b id="sP">0%</b></div>
+        </div>
+      </section>
+
+      <section class="card panel">
+        <h3>🚗 Select Slot</h3>
+        <div class="pick">
+          <div class="pickinfo">
+            <svg style="color:#fff;filter:drop-shadow(0 0 1px #999)"><use href="#car"/></svg>
+            <div>Parking No.<select id="pickSel"></select></div>
+          </div>
+          <button class="book client-only" id="bookBtn" disabled>📅 Book Now</button>
+          <div class="adm admin-only">
+            <button style="background:var(--green)" data-set="available">Set Available</button>
+            <button style="background:var(--red)" data-set="occupied">Set Occupied</button>
+            <button style="background:var(--blue)" data-set="reserved">Set Reserved</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="card mini"><span class="ico" style="color:var(--green)">🍃</span>Environmental Info<span style="margin-left:auto">•••</span></div>
+    <div class="card mini"><span class="ico">🚗</span><div id="parkedTxt">Current parked<br>0 cars</div></div>
+    <div class="card mini"><span class="ico" style="color:var(--yellow)">★</span>Nearby Parking Options<span style="margin-left:auto">•••</span></div>
+    <div class="card mini legend">
+      <span><span class="d g"></span>Available</span>
+      <span><span class="d r"></span>Occupied</span>
+      <span><span class="d b"></span>Reserved</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- نافذة My Profile -->
+<div class="profile-modal-backdrop" id="profileModal" aria-hidden="true">
+  <div class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profDisplayName">
+    <div class="profile-banner" id="profileBanner">
+      <button type="button" class="profile-close-btn" id="closeProfileBtn" title="Close">✕</button>
+      <div class="profile-banner-actions">
+        <button type="button" class="banner-swatch" data-banner="linear-gradient(135deg, #2563eb, #0ea5e9)" style="background:#2563eb" title="Blue"></button>
+        <button type="button" class="banner-swatch" data-banner="linear-gradient(135deg, #059669, #10b981)" style="background:#059669" title="Green"></button>
+        <button type="button" class="banner-swatch" data-banner="linear-gradient(135deg, #7c3aed, #ec4899)" style="background:#7c3aed" title="Purple"></button>
+        <label for="bannerFileInput">Banner</label>
+        <input type="file" id="bannerFileInput" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <div class="profile-body">
+      <div class="profile-avatar-row">
+        <div class="profile-avatar-box" id="profileAvatarBox">
+          <span class="profile-avatar-fallback">👤</span>
+          <img id="profileAvatarImg" alt="Profile Picture">
+        </div>
+        <div class="profile-photo-btns">
+          <label for="avatarFileInput" class="profile-btn-sm">Upload Photo</label>
+          <input type="file" id="avatarFileInput" accept="image/*" hidden>
+          <button type="button" class="profile-btn-sm" id="removeAvatarBtn">Remove</button>
+        </div>
+      </div>
+
+      <h3 class="profile-name" id="profDisplayName">Guest User</h3>
+      <p class="profile-sub" id="profUsernameSub">@username</p>
+
+      <div class="profile-grid">
+        <div class="profile-field">
+          <span>Full Name</span>
+          <strong id="profFullName">—</strong>
+        </div>
+        <div class="profile-field">
+          <span>Username</span>
+          <strong id="profUsername">—</strong>
+        </div>
+        <div class="profile-field full">
+          <span>Email Address</span>
+          <strong id="profEmail">—</strong>
+        </div>
+        <div class="profile-field full">
+          <span>Reserved Spots</span>
+          <div class="profile-reserved-badge">
+            <span>🅿 Reserved Count:</span>
+            <strong id="profReservedCount">0</strong>
+            <span id="profReservedSlotsText" style="font-weight:500;color:#475569;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script>
+  (function () {
+    function showStatusToast(status) {
+      const msg =
+        status === "occupied"
+          ? "This parking slot is currently occupied."
+          : status === "reserved"
+          ? "This parking slot is currently reserved."
+          : "";
+      if (!msg) return;
+
+      const toast = document.getElementById("toast");
+      if (toast) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(window.__spStatusToastTimer);
+        window.__spStatusToastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2500);
+      } else {
+        alert(msg);
+      }
+    }
+
+    const grid = document.getElementById("grid");
+    if (grid) {
+      grid.addEventListener("click", (e) => {
+        const target = e.target.closest("[data-status], .occupied, .reserved, .slot, .car");
+        if (!target) return;
+
+        let status = (target.dataset?.status || "").toLowerCase();
+        if (!status) {
+          if (target.classList.contains("occupied") || target.querySelector(".occupied")) {
+            status = "occupied";
+          } else if (target.classList.contains("reserved") || target.querySelector(".reserved")) {
+            status = "reserved";
+          }
+        }
+        showStatusToast(status);
+      });
+    }
+  })();
+</script>
+</body>
+</html>

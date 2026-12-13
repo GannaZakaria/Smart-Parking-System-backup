@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartPark - Vehicle Exit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>SmartPark</h2>
+
+        <a href="../index.html">⌂ Home</a>
+
+        <a href="slots.html">▣ Parking Slots</a>
+
+        <a href="../VehicleEntry/index.html">🚘 Vehicle Entry</a>
+
+        <a href="index.html" class="active">🚘 Vehicle Exit</a>
+
+        <a href="#">▣ Reservations</a>
+
+        <a href="history.html">◷ History</a>
+
+        <a href="#">▣ Reports</a>
+
+        <hr>
+
+        <a href="#">⚙ Settings</a>
+        <a href="#">↪ Logout</a>
+    </aside>
+
+    <main class="main">
+        <header>Vehicle Exit</header>
+
+        <div class="container">
+            <h1>🚘 Vehicle Exit</h1>
+
+            <div class="exit-layout">
+
+                <img src="CAR.PNG.jpeg"
+                     class="car-image" alt="Car">
+
+                <div class="exit-fields">
+
+                    <label>Plate Number:</label>
+                    <input id="plate"
+                           placeholder="Enter Plate Number">
+
+                    <label>Parking Duration:</label>
+                    <input id="duration"
+                           placeholder="Duration in minutes"
+                           readonly>
+
+                    <label>Total Fee:</label>
+                    <input id="fee"
+                           placeholder="50 EGP / Hour"
+                           readonly>
+
+                    <button onclick="searchVehicle()">
+                        Search Vehicle
+                    </button>
+
+                    <br>
+
+                    <button id="confirmBtn"
+                            onclick="confirmExit()"
+                            disabled>
+                        Confirm Payment & Exit
+                    </button>
+
+                    <p id="message"></p>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
