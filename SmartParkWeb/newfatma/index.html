@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Search Vehicle</title>
+    <link rel="stylesheet" href="history.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header class="header">
+            <div>
+                <div class="logo">🚗 Smart<span>Park</span></div>
+                <p class="subtitle">Vehicle Search & Parking History</p>
+            </div>
+        </header>
+
+        <section class="search-panel">
+            <h2>Search Vehicle</h2>
+            <p>Enter the vehicle plate number to find its parking information.</p>
+
+            <div class="search-controls">
+                <input
+                    id="plateInput"
+                    type="text"
+                    placeholder="Enter plate number"
+                >
+
+                <button id="searchBtn">Search</button>
+                <button id="clearBtn" class="clear-btn">Clear</button>
+            </div>
+
+            <div id="results" aria-live="polite"></div>
+        </section>
+
+        <section class="history-panel">
+            <h2>Parking History</h2>
+            <div id="allRecords" class="records">
+                <p class="empty">Search for a vehicle to view its records.</p>
+            </div>
+        </section>
+
+        <a class="back" href="/">← Back to Dashboard</a>
+
+    </div>
+
+    <script src="history.js"></script>
+</body>
+</html>

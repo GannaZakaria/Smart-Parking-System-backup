@@ -123,29 +123,3 @@ button.secondary {
 #message {
     font-weight: bold;
 }
-.record {
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.record:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 22px #00000015;
-}
-
-.filter input:focus {
-    outline: 2px solid #2563eb;
-    border-color: #2563eb;
-}
-
-.status {
-    margin-top: 8px;
-}
-
-#message {
-    color: #172554;
-    margin: 15px 0;
-}
-
-.error {
-    color: #dc2626 !important;
-}

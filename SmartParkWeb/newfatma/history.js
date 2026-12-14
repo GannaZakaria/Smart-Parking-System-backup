@@ -1,3 +1,4 @@
+
 const plateInput = document.getElementById("plateInput");
 const searchBtn = document.getElementById("searchBtn");
 const clearBtn = document.getElementById("clearBtn");
@@ -20,12 +21,11 @@ async function searchVehicle() {
     if (!plate) {
         results.innerHTML =
             '<p class="error">Please enter a plate number.</p>';
-
         allRecords.innerHTML = "";
         return;
     }
 
-    results.textContent = "Searching...";
+    results.innerHTML = "<p>Searching...</p>";
     allRecords.innerHTML = "";
 
     try {
@@ -51,55 +51,33 @@ async function searchVehicle() {
             return;
         }
 
-        results.textContent =
-            `Found ${records.length} parking record(s).`;
+        results.innerHTML =
+            `<p>Found ${records.length} parking record(s).</p>`;
 
         allRecords.innerHTML = records.map(record => `
             <div class="record">
+                <h3>🚗 Vehicle: ${escapeHTML(record.plateNumber)}</h3>
 
-                <h3>
-                    🚗 Vehicle: ${escapeHTML(record.plateNumber)}
-                </h3>
+                <p><b>Record ID:</b> ${escapeHTML(record.recordId)}</p>
 
-                <p>
-                    <b>Record ID:</b>
-                    ${escapeHTML(record.recordId)}
+                <p><b>Parking Slot:</b> ${escapeHTML(record.slotId)}</p>
+
+                <p><b>Entry Time:</b>
+                    ${escapeHTML(new Date(record.entryTime).toLocaleString())}
                 </p>
 
-                <p>
-                    <b>Parking Slot:</b>
-                    ${escapeHTML(record.slotId)}
+                <p><b>Exit Time:</b>
+                    ${record.exitTime
+                        ? escapeHTML(new Date(record.exitTime).toLocaleString())
+                        : "Still Parked"}
                 </p>
 
-                <p>
-                    <b>Entry Time:</b>
-                    ${escapeHTML(
-                        new Date(record.entryTime).toLocaleString()
-                    )}
+                <p><b>Duration:</b>
+                    ${escapeHTML(record.durationHours)} hours
                 </p>
 
-                <p>
-                    <b>Exit Time:</b>
-                    ${
-                        record.exitTime
-                            ? escapeHTML(
-                                new Date(record.exitTime).toLocaleString()
-                            )
-                            : "Still Parked"
-                    }
-                </p>
-
-                <p>
-                    <b>Duration:</b>
-                    ${escapeHTML(
-    Number(record.durationMinutes ??
-    record.durationHours * 60).toFixed(0)
-)} minutes
-                </p>
-
-                <p>
-                    <b>Fee:</b>
-                    ${escapeHTML(record.fee)} EGP
+                <p><b>Fee:</b>
+                    ${escapeHTML(record.fee)}
                 </p>
 
                 <span class="status ${
@@ -107,21 +85,21 @@ async function searchVehicle() {
                 }">
                     ${escapeHTML(record.status)}
                 </span>
-
             </div>
+            
         `).join("");
 
         const historyButton = document.createElement("button");
 
-        historyButton.textContent = "View Parking History";
-        historyButton.className = "history-btn";
+historyButton.textContent = "View Parking History";
+historyButton.className = "history-btn";
 
-        historyButton.addEventListener("click", () => {
-            window.location.href =
-                `parking-history.html?plate=${encodeURIComponent(plate)}`;
-        });
+historyButton.onclick = () => {
+    window.location.href =
+        `parking-history.html?plate=${encodeURIComponent(plate)}`;
+};
 
-        results.appendChild(historyButton);
+results.appendChild(historyButton);
 
     } catch (error) {
         results.innerHTML =
@@ -140,7 +118,6 @@ plateInput.addEventListener("keydown", event => {
 clearBtn.addEventListener("click", () => {
     plateInput.value = "";
     results.innerHTML = "";
-
     allRecords.innerHTML =
         '<p class="empty">Search for a vehicle to view its records.</p>';
 });
