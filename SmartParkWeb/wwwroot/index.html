@@ -183,6 +183,150 @@
       font-weight: 700;
       font-size: 14px;
     }
+
+    /* ===== حالة زر Exit ===== */
+    .book.exit-mode {
+      background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+    }
+    .book.exit-mode:hover {
+      filter: brightness(1.05);
+    }
+
+    /* ===== فورم إيصال الخروج Parking Receipt ===== */
+    .receipt-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+    .receipt-modal-backdrop.open {
+      display: flex;
+    }
+    .receipt-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #062466 0%, #04194a 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 26px 24px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(96, 165, 250, 0.25);
+      text-align: center;
+      animation: receiptPop 0.22s ease-out;
+    }
+    @keyframes receiptPop {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .receipt-close-x {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .receipt-close-x:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .receipt-brand {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .receipt-subtitle {
+      margin: 4px 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .receipt-status-pill {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #5eead4;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .receipt-divider {
+      border: none;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      margin: 14px 0;
+    }
+    .receipt-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      font-size: 13.5px;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .receipt-row span {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .receipt-row strong {
+      color: #ffffff;
+      font-weight: 700;
+      text-align: right;
+    }
+    .receipt-total {
+      margin: 16px 0 10px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .receipt-total .amount {
+      color: #38bdf8;
+    }
+    .receipt-thanks {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .receipt-close-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.35);
+    }
+    .receipt-close-btn:hover {
+      filter: brightness(1.07);
+    }
   </style>
 </head>
 <body>
@@ -317,11 +461,92 @@
   </div>
 </div>
 
+<!-- فورم إيصال الخروج Parking Receipt -->
+<div class="receipt-modal-backdrop" id="receiptModal" aria-hidden="true">
+  <div class="receipt-card" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <button type="button" class="receipt-close-x" id="closeReceiptX" title="Close">✕</button>
+    <h2 class="receipt-brand" id="receiptTitle">🚘 SmartPark</h2>
+    <p class="receipt-subtitle">Parking Receipt</p>
+    <div class="receipt-status-pill">Exit Completed</div>
+
+    <hr class="receipt-divider">
+
+    <div class="receipt-rows">
+      <div class="receipt-row">
+        <span>Car Plate:</span>
+        <strong id="recPlate">ABC123</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Parking Slot:</span>
+        <strong id="recSlot">A1</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Entry Time:</span>
+        <strong id="recEntry">—</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Exit Time:</span>
+        <strong id="recExit">—</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Duration:</span>
+        <strong id="recDuration">0 hours, 1 minute</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Rate:</span>
+        <strong id="recRate">50 EGP / hour</strong>
+      </div>
+    </div>
+
+    <hr class="receipt-divider">
+
+    <div class="receipt-total">
+      Total Fee: <span class="amount" id="recTotalFee">0.83</span> EGP
+    </div>
+    <p class="receipt-thanks">Thank you for using SmartPark!</p>
+
+    <button type="button" class="receipt-close-btn" id="closeReceiptBtn">Close</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
 <script>
   (function () {
+    // ربط أزرار Find Parking و History بصفحات البحث والهستوري
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#profileModal, #receiptModal, #myProfileBtn, #grid, #pickSel, #bookBtn, .adm")) {
+        return;
+      }
+
+      const item = e.target.closest("a, button, [role='button'], .nav-item, .side-item, [data-nav], [data-page]");
+      if (!item) return;
+
+      const text = item.textContent.trim().toLowerCase();
+      const navVal = (item.dataset.nav || item.dataset.page || "").trim().toLowerCase();
+
+      if (
+        text.includes("find parking") ||
+        navVal.includes("find-parking") ||
+        navVal.includes("find parking") ||
+        navVal.includes("search")
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = "vehicle-search.html";
+      } else if (
+        text === "history" ||
+        text.includes("history") ||
+        navVal === "history"
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = "parking-history.html";
+      }
+    }, true);
+
+    // تنبيه حالة الـ slots عند الضغط عليها
     function showStatusToast(status) {
       const msg =
         status === "occupied"

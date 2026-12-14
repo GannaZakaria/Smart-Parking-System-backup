@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Vehicle Search</title>
+
+    <!-- ربط ملفات الـ CSS (تأكدي إنهم موجودين في نفس فولدر wwwroot مع الملف ده) -->
+    <link rel="stylesheet" href="history.css">
+    <link rel="stylesheet" href="parking-history.css">
+
+    <style>
+        /* تنسيق احتياطي أنيق عشان الصفحة تفضل متناسقة حتى لو أحد ملفات CSS لم يُحمّل */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f7;
+            color: #1e293b;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 16px 28px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        header span {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 32px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 26px 28px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h2 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            color: #0f172a;
+        }
+
+        .card p {
+            margin: 0 0 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+        .filter input[type="text"] {
+            flex: 1;
+            min-width: 210px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .filter input[type="text"]:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        .filter button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #10b981;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.1s;
+        }
+
+        .filter button:hover {
+            filter: brightness(0.95);
+        }
+
+        .filter button:active {
+            transform: scale(0.98);
+        }
+
+        .filter button.secondary {
+            background: #10b981;
+            opacity: 0.9;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #059669;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🚗 SmartPark</h1>
+        <span>Vehicle Search</span>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+
+            <h2>Search Vehicle</h2>
+
+            <p>Enter a vehicle plate number to view its parking records.</p>
+
+            <div class="filter">
+
+                <label for="plateInput">Plate Number:</label>
+
+                <input
+                    type="text"
+                    id="plateInput"
+                    placeholder="Enter plate number"
+                    autocomplete="off"
+                >
+
+                <button type="button" id="searchBtn">Search</button>
+
+                <button type="button" id="clearBtn" class="secondary">
+                    Clear
+                </button>
+
+            </div>
+
+            <div id="results" aria-live="polite"></div>
+
+            <div id="allRecords"></div>
+
+        </section>
+
+        <a href="index.html" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <script src="history.js"></script>
+
+</body>
+
+</html>

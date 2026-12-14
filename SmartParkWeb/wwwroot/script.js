@@ -18,6 +18,9 @@ ZONES.forEach(z => {
 let role = 'client';
 let zone = 'A';
 let selected = null;
+let activeBooking = null; // الجلسة النشطة لتحويل الزرار إلى Exit
+
+const HOURLY_RATE = 50; // 50 EGP / hour
 
 const $ = id => document.getElementById(id);
 const count = s => slots.filter(x => x.status === s).length;
@@ -57,6 +60,35 @@ function renderMenus() {
 
   $('sidenav').innerHTML = m.side
     .map((s, i) => `<button class="${i == 0 ? 'on' : ''}" data-nav="${s[1]}"><span class="ico">${s[0]}</span>${s[1]}</button>`).join('');
+}
+
+/* ===== تحديث حالة زرار Book Now / Exit ===== */
+function updateActionButton() {
+  const btn = $('bookBtn');
+  if (!btn) return;
+
+  const cur = slots.find(s => s.id === selected);
+
+  // لو المستخدم اختار مكان جديد متاح، نجهز الزرار للحجز
+  if (cur && cur.status === 'available') {
+    btn.disabled = false;
+    btn.classList.remove('exit-mode');
+    btn.innerHTML = '📅 Book Now';
+    return;
+  }
+
+  // لو فيه حجز نشط حالياً (والمستخدم ما اختارش مكان جديد متاح)، الزرار يبقى Exit
+  if (activeBooking) {
+    btn.disabled = false;
+    btn.classList.add('exit-mode');
+    btn.innerHTML = `🚪 Exit (${activeBooking.slotId})`;
+    return;
+  }
+
+  // الحالة الافتراضية
+  btn.disabled = true;
+  btn.classList.remove('exit-mode');
+  btn.innerHTML = '📅 Book Now';
 }
 
 /* ===== الرسم ===== */
@@ -134,11 +166,8 @@ function render() {
     list.some(s => s.id === selected)
     ? selected : '';
 
-  // زرار Book Now
-  const cur = slots.find(s => s.id === selected);
-
-  $('bookBtn').disabled =
-    !cur || cur.status !== 'available';
+  // تحديث زرار Book Now / Exit
+  updateActionButton();
 }
 
 /* ===== بيانات المستخدم والـ My Profile ===== */
@@ -269,6 +298,51 @@ function closeProfileModal() {
   modal.setAttribute('aria-hidden', 'true');
 }
 
+/* ===== دوال إيصال الخروج Parking Receipt ===== */
+function formatReceiptDate(dateObj) {
+  return dateObj.toLocaleString('en-US', {
+    month: 'numeric',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  });
+}
+
+function openReceiptModal(booking) {
+  const entryDate = new Date(booking.entryTime);
+  const exitDate = new Date();
+
+  const diffMs = Math.max(exitDate - entryDate, 60 * 1000); // حد أدنى دقيقة للتجربة السريعة
+  const totalMinutes = Math.max(1, Math.round(diffMs / 60000));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+
+  const durationText = `${hours} ${hours === 1 ? 'hour' : 'hours'}, ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+  const fee = ((totalMinutes / 60) * HOURLY_RATE).toFixed(2);
+
+  $('recPlate').textContent = booking.plate || 'ABC123';
+  $('recSlot').textContent = booking.slotId;
+  $('recEntry').textContent = formatReceiptDate(entryDate);
+  $('recExit').textContent = formatReceiptDate(exitDate);
+  $('recDuration').textContent = durationText;
+  $('recRate').textContent = `${HOURLY_RATE} EGP / hour`;
+  $('recTotalFee').textContent = fee;
+
+  const modal = $('receiptModal');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeReceiptModal() {
+  const modal = $('receiptModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
 function readFileAsDataUrl(file, callback) {
   if (!file) return;
   const reader = new FileReader();
@@ -286,6 +360,11 @@ document.addEventListener('click', e => {
 
   if (e.target.id === 'closeProfileBtn' || e.target.id === 'profileModal') {
     closeProfileModal();
+    return;
+  }
+
+  if (e.target.id === 'closeReceiptBtn' || e.target.id === 'closeReceiptX' || e.target.id === 'receiptModal') {
+    closeReceiptModal();
     return;
   }
 
@@ -358,7 +437,10 @@ $('bannerFileInput')?.addEventListener('change', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeProfileModal();
+  if (e.key === 'Escape') {
+    closeProfileModal();
+    closeReceiptModal();
+  }
 });
 
 $('pickSel').onchange = e => {
@@ -371,10 +453,31 @@ $('pickSel').onchange = e => {
 };
 
 $('bookBtn').onclick = () => {
-  if (selected) {
-    ParkingApp.onBook(selected);
+  const cur = slots.find(s => s.id === selected);
+
+  // الحالة 1: المستخدم مختار مكان متاح -> حجز وتغيير الزرار لـ Exit
+  if (cur && cur.status === 'available') {
+    const user = getRegisteredUser() || {};
+    const plate =
+      user.carPlate ||
+      user.plateNumber ||
+      localStorage.getItem('carPlate') ||
+      'ABC123';
+
+    ParkingApp.onBook(selected, plate);
     selected = null;
     render();
+    return;
+  }
+
+  // الحالة 2: المستخدم ضغط على Exit -> تحرير المكان وعرض إيصال الخروج
+  if (activeBooking) {
+    const completedBooking = { ...activeBooking };
+    ParkingApp.releaseSlot(completedBooking.slotId);
+    activeBooking = null;
+    selected = null;
+    render();
+    openReceiptModal(completedBooking);
   }
 };
 
@@ -463,9 +566,19 @@ const ParkingApp = {
     toast(id + ' → ' + status);
   },
 
-  onBook(id) {
-    if (this.reserveSlot(id))
-      toast('Slot ' + id + ' booked');
+  onBook(id, plate = 'ABC123') {
+    if (this.reserveSlot(id)) {
+      const s = slots.find(x => x.id === id);
+      if (s) s.plate = plate;
+
+      activeBooking = {
+        slotId: id,
+        plate: plate,
+        entryTime: new Date().toISOString()
+      };
+
+      toast('Slot ' + id + ' booked — Click Exit when leaving');
+    }
   },
 
   onNavigate(page, r) {
@@ -482,6 +595,16 @@ const ParkingApp = {
 
     if (page === 'Vehicle Exit') {
       window.location.href = '/VehicleExit/index.html';
+      return;
+    }
+
+    if (page === 'Find Parking') {
+      window.location.href = 'vehicle-search.html';
+      return;
+    }
+
+    if (page === 'History') {
+      window.location.href = 'parking-history.html';
       return;
     }
 
@@ -503,6 +626,7 @@ const ParkingApp = {
 };
 
 window.ParkingApp = ParkingApp;
+
 // مزامنة السيارات المسجلة
 function syncVehicles() {
 
