@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartPark - Parking History</title>
+
+    <link rel="stylesheet" href="parking-history.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🚗 SmartPark</h1>
+        <span>Parking History</span>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+
+            <h2>Parking History</h2>
+
+            <p>View and filter all vehicle parking records.</p>
+
+            <div class="filter">
+
+                <label for="historyDate">Filter by Date:</label>
+
+                <input type="date" id="historyDate">
+
+                <button id="filterBtn">Search</button>
+
+                <button id="allBtn" class="secondary">
+                    Show All
+                </button>
+
+            </div>
+
+            <p id="message" aria-live="polite"></p>
+
+            <div id="records"></div>
+
+        </section>
+
+        <a href="vehicle-search.html" class="back">
+            ← Back to Vehicle Search
+        </a>
+
+        <a href="index.html" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <script src="parking-history.js"></script>
+
+</body>
+</html>
